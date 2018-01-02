@@ -17,10 +17,10 @@ Check out the [Khronos Vulkan-Docs repository](git@github.com:KhronosGroup/Vulka
 * Merge any changes to genvk.py into lvl_genvk.py in Vulkan-LoaderAndValidationLayers\scripts.
   
 ### Update json file version numbers
-In the Vulkan-LoaderAndValidationLayers\layers and Vulkan-LoaderAndValidationLayers\tests\layers directories, modify the Vulkan version numbers contained in the  *.json files to match the new version number
+In the Vulkan-LoaderAndValidationLayers\layers and Vulkan-LoaderAndValidationLayers\tests\layers directories, modify the Vulkan version numbers contained in the  \*.json files to match the new version number
 
 ### Update Valid Usage Identifiers
-Update the VUID database and header file (Vulkan-LoaderAndValidationLayers\layers\vk_validation_error_*.*):
+Update the VUID database and header file (Vulkan-LoaderAndValidationLayers\layers\vk_validation_error_\*.\*):
 * In the Vulkan-LoaderAndValidationLayers/scripts directory, run ‘python spec.py -update’
 * If running from Windows, be sure to reset to unix line endings
 * If no errors, check in diffs. Note that this will probably add a bunch of new VUs.
