@@ -14,7 +14,9 @@ Check out the [Khronos Vulkan-Docs repository](git@github.com:KhronosGroup/Vulka
 * Copy generator.py from Vulkan-Docs to Vulkan-LoaderAndValidationLayers\scripts
 * Copy cgenerator.py from Vulkan-Docs to Vulkan-LoaderAndValidationLayers\scripts
 * Copy reg.py from Vulkan-Docs to Vulkan-LoaderAndValidationLayers\scripts
+* Pull the appropriate version of the [Vulkan-Docs repository](https://github.com/KhronosGroup/Vulkan-Docs), build `validusage.json`, and copy it to Vulkan-LoaderAndValidationLayers\scripts
 * Merge any changes to genvk.py into lvl_genvk.py in Vulkan-LoaderAndValidationLayers\scripts.
+
   
 ### Update json file version numbers
 In the Vulkan-LoaderAndValidationLayers\layers and Vulkan-LoaderAndValidationLayers\tests\layers directories, modify the Vulkan version numbers contained in the  \*.json files to match the new version number
