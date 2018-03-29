@@ -114,7 +114,9 @@ LunarG is taking the primary responsibility for executing this plan.
 
 This document is placed in the
 KhronosGroup/Vulkan-LoaderAndValidationLayers wiki and
-there is an issue open for public comment.
+there is an
+[issue](https://github.com/KhronosGroup/Vulkan-LoaderAndValidationLayers/issues/2533)
+open for public comment.
 This issue is also used to communicate plans and progress.
 
 ### Timeline
