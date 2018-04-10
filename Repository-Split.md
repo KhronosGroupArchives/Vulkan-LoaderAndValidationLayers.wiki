@@ -2,8 +2,7 @@
 
 This document describes the plan for splitting the current
 KhronosGroup/Vulkan-LoaderAndValidationLayers GitHub repository
-into several new KhronosGroup GitHub repositories and moving some
-items to existing repositories.
+into several new KhronosGroup GitHub repositories.
 
 ## Motivation
 
@@ -41,49 +40,50 @@ old Vulkan-LoaderAndValidationLayers (LVL) repository.
 
 - KhronosGroup/Vulkan-Loader
   - desktop loader
-  - vulkaninfo
+  - desktop loader tests
 
 - KhronosGroup/Vulkan-ValidationLayers
   - validation layers
   - validation layers tests
-  - mock ICD (used to test validation layers)
 
-- KhronosGroup/Vulkan-Samples (existing repository)
-  - add cube
-  - add cubepp
-  - retire smoketest (duplicate of Hologram in LunarG/VulkanSamples)
+- KhronosGroup/Vulkan-Tools
+  - vulkaninfo
+  - cube, cubepp
+  - mock ICD (used to test validation layers)
 
 ## New Repositories and Their Dependencies
 
 ### New Repository Interdependencies
 
-The new repositories will **NOT** simply include each other as git submodules
+The new repositories will **NOT** simply include each other using
+some mechanism such as git submodules
 in order to allow building the repositories in a "standalone" fashion.
 Doing so defeats part of the purpose of splitting the repositories.
-Instead, each new repository may list another new repository as being an
+Instead, each new repository may list components originating from one of
+the other new repositories as being an
 "installed dependency", much like needing to have X11 libraries to build
 the current repository on Linux.
 
 For example, the new Vulkan-ValidationLayers needs the Vulkan loader to run
-its test suite.
+the validation layers test suite.
 This repository would then expect the loader to be installed on the system
 in some fashion so that the test suite can access it.
 On a Windows platform, this may not involve much effort since
 most driver installs also install the loader.
-On Linux, there are vulkan packages available that the user can install.
+On Linux, there are Vulkan packages available that the user can install.
 For both platforms, there is also the option to install and use the SDK by
 setting the `VULKAN_SDK` environment variable.
 If a user needs a specific version of the loader, they can always build
 the Vulkan-Loader repo and use the loader from there.
 
 An exception to the above will likely involve making the Vulkan-Headers
-repository
-a submodule of the others.
+repository a Git submodule of the others.
 This arrangement will be useful for synchronizing and enforcing the code in
 each of these repositories to be compatible with a given version of the
 headers.
-Note that adding Vulkan-Headers as a submodule in the others is still a bit
+Note that adding Vulkan-Headers as a Git submodule in the others is still a bit
 undecided at this point.
+Using git subtrees is another possible solution.
 We could still take the approach of requiring the user to provide the headers
 via an SDK install or other means.
 But we are leaning towards using Vulkan-Headers as a submodule these
@@ -121,17 +121,16 @@ This issue is also used to communicate plans and progress.
 
 ### Timeline
 
-LunarG expects to work on creating and configuring the new repositories up
-until the release of the next LunarG SDK, which is planned for April 19, 2018.
+LunarG expects to work on prototyping and designing the new repositories while
+preparing the release of the next LunarG SDK, which is planned for April 19, 2018.
 Much of this work is expected to be performed in private repositories to avoid
 the confusion of these repositories being visible to the public at the same
 time the current one is visible.
-Persons interested in accessing the WIP private repositories may contact
-LunarG.
 
-On some day soon after the April SDK release (TBD), the new repositories will
+After the April SDK release, the new repositories will
 go public and the current Vulkan-LoaderAndValidationLayers repository will go
 into read-only deprecated mode.
+This is expected within a few weeks of the SDK release.
 
 There is no planned date to delete the Vulkan-LoaderAndValidationLayers
 repository
@@ -155,8 +154,7 @@ the current repository.
 There are a few goals to keep in mind when creating the new repositories:
 
 - All files remaining in the new repositories must keep their histories.
-- The histories of all files not appearing in the new repositories must be
- removed.
+- The histories of all files not appearing in the new repositories must be removed.
 
 The value of the first goal is obvious.
 The value of the second goal is to save space in the new repositories and
@@ -249,25 +247,6 @@ This new repository configuration obviously calls for a commensurate
 effort to reorganize Travis-CI and AppVeyor CI testing.
 LunarG will migrate the CI configurations as part of this repository
 splitting effort.
-
-## The KhronosGroup/Vulkan-Samples Repository
-
-This is an existing repository that seems fairly dormant.
-The reconfiguration described above calls for moving the `cube` demos
-to this repository.
-This seems like a reasonable place for these demos since the demos
-have some visibility in the ecosystem and the repository is already
-Khronos-sponsored and branded.
-
-LunarG is proposing to add these demos to this repository alongside
-the current contents of the repository.
-To this end, LunarG is requesting admin-level GitHub access on this
-repository so that it can maintain the `cube` demos effectively.
-However, LunarG is **NOT** taking responsibility for the curation of the
-entire repository.
-LunarG expects the current repository curators to continue to manage
-the existing content and any content added in the future that is
-not sanctioned by LunarG.
 
 ## Vulkan Specification References
 
